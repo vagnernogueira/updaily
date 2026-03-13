@@ -1,0 +1,11 @@
+services:
+  updaily:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: updaily-app:latest
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    command: ["python", "src/app.py"]
